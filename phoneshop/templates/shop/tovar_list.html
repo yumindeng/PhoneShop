@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block title %}Products - Phone Shop{% endblock %}
+
+{% block content %}
+<div class="flex flex-between items-center mb-3">
+    <h1>Products</h1>
+    {% if perms.shop.add_tovar or user.is_staff %}
+        <a href="{% url 'tovar_create' %}" class="btn btn-primary">+ Add Product</a>
+    {% endif %}
+</div>
+
+{% if products %}
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Product</th>
+                    <th>Brand</th>
+                    <th>Model</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for product in products %}
+                <tr>
+                    <td>{{ product.id }}</td>
+                    <td><strong>{{ product.name }}</strong></td>
+                    <td>{{ product.brand }}</td>
+                    <td><code>{{ product.model }}</code></td>
+                    <td><strong>${{ product.price }}</strong></td>
+                    <td>
+                        <span class="{% if product.stock > 0 %}text-success{% else %}text-danger{% endif %}">
+                            {{ product.stock }}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="table-actions">
+                            <a href="{% url 'tovar_detail' product.pk %}" class="btn btn-ghost btn-sm">View</a>
+                            {% if perms.shop.change_tovar or user.is_staff %}
+                                <a href="{% url 'tovar_update' product.pk %}" class="btn btn-ghost btn-sm">Edit</a>
+                            {% endif %}
+                            {% if perms.shop.delete_tovar or user.is_staff %}
+                                <a href="{% url 'tovar_delete' product.pk %}" class="btn btn-ghost btn-sm text-danger">Delete</a>
+                            {% endif %}
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    
+    {% if is_paginated %}
+        <div class="pagination">
+            {% if page_obj.has_previous %}
+                <a href="?page=1">First</a>
+                <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+            {% endif %}
+            
+            <span class="current">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+            
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}">Next</a>
+                <a href="?page={{ page_obj.paginator.num_pages }}">Last</a>
+            {% endif %}
+        </div>
+    {% endif %}
+{% else %}
+    <div class="card text-center">
+        <p class="text-muted">No products available.</p>
+    </div>
+{% endif %}
+{% endblock %}

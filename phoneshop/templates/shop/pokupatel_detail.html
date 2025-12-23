@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ customer }} - Phone Shop{% endblock %}
+
+{% block content %}
+<h1>Customer Details</h1>
+
+<div class="detail-grid">
+    <div>
+        <table class="detail-table">
+            <tr><th>ID</th><td>{{ customer.id }}</td></tr>
+            <tr><th>First Name</th><td>{{ customer.first_name }}</td></tr>
+            <tr><th>Last Name</th><td>{{ customer.last_name }}</td></tr>
+            <tr><th>Email</th><td>{{ customer.email }}</td></tr>
+            <tr><th>Phone</th><td>{{ customer.phone }}</td></tr>
+            <tr><th>Address</th><td>{{ customer.address }}</td></tr>
+            <tr><th>Created</th><td>{{ customer.created_at|date:"Y-m-d H:i" }}</td></tr>
+        </table>
+        
+        <div class="mt-3 flex gap-2">
+            <a href="{% url 'pokupatel_list' %}" class="btn btn-secondary">Back to List</a>
+            {% if perms.shop.change_pokupatel or user.is_staff %}
+                <a href="{% url 'pokupatel_update' customer.pk %}" class="btn btn-ghost">Edit</a>
+            {% endif %}
+            {% if perms.shop.delete_pokupatel or user.is_staff %}
+                <a href="{% url 'pokupatel_delete' customer.pk %}" class="btn btn-ghost text-danger">Delete</a>
+            {% endif %}
+        </div>
+    </div>
+    
+    <div>
+        <h2>Orders</h2>
+        {% if customer.orders.all %}
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order #</th>
+                            <th>Status</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in customer.orders.all %}
+                        <tr>
+                            <td><a href="{% url 'zakaz_detail' order.pk %}">#{{ order.id }}</a></td>
+                            <td><span class="badge badge-{{ order.status }}">{{ order.get_status_display }}</span></td>
+                            <td>${{ order.total_amount }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="card">
+                <p class="text-muted">No orders yet.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

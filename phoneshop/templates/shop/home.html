@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Phone Shop{% endblock %}
+
+{% block content %}
+<h1>Welcome to Phone Shop</h1>
+<p>Your one-stop destination for the latest smartphones</p>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-value">{{ total_products }}</div>
+        <div class="stat-label">Products</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">{{ total_customers }}</div>
+        <div class="stat-label">Customers</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">{{ total_orders }}</div>
+        <div class="stat-label">Orders</div>
+    </div>
+</div>
+
+<h2>Featured Products</h2>
+
+{% if products %}
+    <div class="card-grid">
+        {% for product in products %}
+        <div class="product-card">
+            <div class="product-image">📱</div>
+            <div class="product-info">
+                <div class="product-brand">{{ product.brand }}</div>
+                <div class="product-name">{{ product.name }}</div>
+                <div class="product-price">${{ product.price }}</div>
+                <div class="product-stock {% if product.stock > 0 %}in-stock{% else %}out-of-stock{% endif %}">
+                    {% if product.stock > 0 %}{{ product.stock }} in stock{% else %}Out of stock{% endif %}
+                </div>
+                <div class="mt-2">
+                    <a href="{% url 'tovar_detail' product.pk %}" class="btn btn-secondary btn-sm">View Details</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="card">
+        <p class="text-center text-muted">No products available yet.</p>
+    </div>
+{% endif %}
+
+<div class="mt-3 text-center">
+    <a href="{% url 'tovar_list' %}" class="btn btn-primary">View All Products</a>
+</div>
+{% endblock %}

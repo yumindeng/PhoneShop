@@ -1,0 +1,111 @@
+<mxfile host="app.diagrams.net" modified="2025-01-01T00:00:00.000Z" agent="Mozilla/5.0" version="21.0.0" type="device">
+  <diagram name="ER Physical Diagram" id="er-physical">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- Title -->
+        <mxCell id="title" value="Phone Shop - Физическая ER-диаграмма" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="350" y="20" width="300" height="30" as="geometry" />
+        </mxCell>
+        
+        <!-- Table: auth_user -->
+        <mxCell id="user_header" value="auth_user (Пользователь)" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=none;fontStyle=1;fontSize=11;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="180" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="user_body" value="PK  id : INTEGER&#xa;    username : VARCHAR(150)&#xa;    password : VARCHAR(128)&#xa;    email : VARCHAR(254)&#xa;    is_staff : BOOLEAN&#xa;    is_active : BOOLEAN&#xa;    date_joined : DATETIME" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=none;fontSize=10;align=left;verticalAlign=top;spacingLeft=5;" vertex="1" parent="1">
+          <mxGeometry x="40" y="110" width="180" height="110" as="geometry" />
+        </mxCell>
+        
+        <!-- Table: shop_pokupatel -->
+        <mxCell id="pokupatel_header" value="shop_pokupatel (Покупатель)" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=none;fontStyle=1;fontSize=11;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="300" y="80" width="190" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pokupatel_body" value="PK  id : BIGINT AUTO_INCREMENT&#xa;FK  user_id : INTEGER (UNIQUE)&#xa;    first_name : VARCHAR(100)&#xa;    last_name : VARCHAR(100)&#xa;    email : VARCHAR(254)&#xa;    phone : VARCHAR(20)&#xa;    address : TEXT&#xa;    created_at : DATETIME" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=none;fontSize=10;align=left;verticalAlign=top;spacingLeft=5;" vertex="1" parent="1">
+          <mxGeometry x="300" y="110" width="190" height="130" as="geometry" />
+        </mxCell>
+        
+        <!-- Table: shop_tovar -->
+        <mxCell id="tovar_header" value="shop_tovar (Товар)" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=none;fontStyle=1;fontSize=11;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="720" y="80" width="190" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="tovar_body" value="PK  id : BIGINT AUTO_INCREMENT&#xa;    name : VARCHAR(200)&#xa;    brand : VARCHAR(100)&#xa;    model : VARCHAR(100)&#xa;    description : TEXT&#xa;    price : DECIMAL(10,2)&#xa;    stock : INTEGER&#xa;    image_url : VARCHAR(200)&#xa;    created_at : DATETIME&#xa;    updated_at : DATETIME" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=none;fontSize=10;align=left;verticalAlign=top;spacingLeft=5;" vertex="1" parent="1">
+          <mxGeometry x="720" y="110" width="190" height="160" as="geometry" />
+        </mxCell>
+        
+        <!-- Table: shop_zakaz -->
+        <mxCell id="zakaz_header" value="shop_zakaz (Заказ)" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=none;fontStyle=1;fontSize=11;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="300" y="340" width="190" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="zakaz_body" value="PK  id : BIGINT AUTO_INCREMENT&#xa;FK  customer_id : BIGINT&#xa;    status : VARCHAR(20)&#xa;    total_amount : DECIMAL(10,2)&#xa;    shipping_address : TEXT&#xa;    created_at : DATETIME&#xa;    updated_at : DATETIME" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=none;fontSize=10;align=left;verticalAlign=top;spacingLeft=5;" vertex="1" parent="1">
+          <mxGeometry x="300" y="370" width="190" height="120" as="geometry" />
+        </mxCell>
+        
+        <!-- Table: shop_zakazitem -->
+        <mxCell id="zakazitem_header" value="shop_zakazitem (Позиция заказа)" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=none;fontStyle=1;fontSize=11;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="560" y="340" width="190" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="zakazitem_body" value="PK  id : BIGINT AUTO_INCREMENT&#xa;FK  order_id : BIGINT&#xa;FK  product_id : BIGINT&#xa;    quantity : INTEGER&#xa;    price : DECIMAL(10,2)" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=none;fontSize=10;align=left;verticalAlign=top;spacingLeft=5;" vertex="1" parent="1">
+          <mxGeometry x="560" y="370" width="190" height="90" as="geometry" />
+        </mxCell>
+        
+        <!-- Relationship Lines -->
+        <!-- User 1:1 Pokupatel -->
+        <mxCell id="rel1" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="1" source="user_body" target="pokupatel_body">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel1_label1" value="1" style="text;html=1;strokeColor=none;fillColor=none;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="230" y="135" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rel1_label2" value="1" style="text;html=1;strokeColor=none;fillColor=none;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="275" y="135" width="20" height="20" as="geometry" />
+        </mxCell>
+        
+        <!-- Pokupatel 1:N Zakaz -->
+        <mxCell id="rel2" style="endArrow=none;html=1;strokeColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="pokupatel_body" target="zakaz_header">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel2_label1" value="1" style="text;html=1;strokeColor=none;fillColor=none;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="400" y="250" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rel2_label2" value="N" style="text;html=1;strokeColor=none;fillColor=none;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="400" y="315" width="20" height="20" as="geometry" />
+        </mxCell>
+        
+        <!-- Zakaz 1:N ZakazItem -->
+        <mxCell id="rel3" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="1" source="zakaz_body" target="zakazitem_body">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel3_label1" value="1" style="text;html=1;strokeColor=none;fillColor=none;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="495" y="385" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rel3_label2" value="N" style="text;html=1;strokeColor=none;fillColor=none;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="535" y="385" width="20" height="20" as="geometry" />
+        </mxCell>
+        
+        <!-- Tovar 1:N ZakazItem -->
+        <mxCell id="rel4" style="endArrow=none;html=1;strokeColor=#000000;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=0.7;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="tovar_body" target="zakazitem_header">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel4_label1" value="1" style="text;html=1;strokeColor=none;fillColor=none;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="755" y="275" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rel4_label2" value="N" style="text;html=1;strokeColor=none;fillColor=none;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="700" y="310" width="20" height="20" as="geometry" />
+        </mxCell>
+        
+        <!-- Legend -->
+        <mxCell id="legend" value="Легенда:&#xa;PK = Первичный ключ&#xa;FK = Внешний ключ&#xa;1:N = Один ко многим&#xa;1:1 = Один к одному" style="text;html=1;strokeColor=#000000;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="340" width="160" height="80" as="geometry" />
+        </mxCell>
+        
+        <!-- Status Values Note -->
+        <mxCell id="note" value="Значения status:&#xa;pending (ожидание)&#xa;processing (обработка)&#xa;shipped (отправлен)&#xa;delivered (доставлен)&#xa;cancelled (отменён)" style="text;html=1;strokeColor=#000000;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=9;dashed=1;dashPattern=1 1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="440" width="120" height="90" as="geometry" />
+        </mxCell>
+        
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Order {{ product.name }} - Phone Shop{% endblock %}
+
+{% block content %}
+<h1>Place Order</h1>
+
+<div class="detail-grid">
+    <div>
+        <div class="card" style="text-align: center; padding: 40px;">
+            <span style="font-size: 6rem;">📱</span>
+            <div class="product-brand mt-2">{{ product.brand }}</div>
+            <div class="product-name">{{ product.name }}</div>
+        </div>
+    </div>
+    
+    <div>
+        <div class="card">
+            <h2>Product Details</h2>
+            <table class="detail-table mb-3">
+                <tr><th>Brand</th><td>{{ product.brand }}</td></tr>
+                <tr><th>Model</th><td><code>{{ product.model }}</code></td></tr>
+                <tr><th>Price</th><td><strong style="font-size: 1.5rem; color: var(--accent-secondary);">${{ product.price }}</strong></td></tr>
+                <tr><th>In Stock</th><td><span class="text-success">{{ product.stock }} available</span></td></tr>
+            </table>
+            
+            <h3>Order Quantity</h3>
+            <form method="post">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="quantity">Quantity</label>
+                    <input type="number" name="quantity" id="quantity" value="1" min="1" max="{{ product.stock }}" required>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">🛒 Confirm Order</button>
+                    <a href="{% url 'tovar_detail' product.pk %}" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ product.name }} - Phone Shop{% endblock %}
+
+{% block content %}
+<h1>{{ product.name }}</h1>
+
+<div class="detail-grid">
+    <div>
+        <div class="card" style="text-align: center; padding: 60px;">
+            <span style="font-size: 8rem;">📱</span>
+            <div class="product-brand mt-2">{{ product.brand }}</div>
+        </div>
+    </div>
+    
+    <div>
+        <table class="detail-table">
+            <tr><th>ID</th><td>{{ product.id }}</td></tr>
+            <tr><th>Name</th><td>{{ product.name }}</td></tr>
+            <tr><th>Brand</th><td>{{ product.brand }}</td></tr>
+            <tr><th>Model</th><td><code>{{ product.model }}</code></td></tr>
+            <tr><th>Description</th><td>{{ product.description }}</td></tr>
+            <tr><th>Price</th><td><strong style="font-size: 1.5rem; color: var(--accent-secondary);">${{ product.price }}</strong></td></tr>
+            <tr><th>Stock</th><td>
+                <span class="{% if product.stock > 0 %}text-success{% else %}text-danger{% endif %}">
+                    {% if product.stock > 0 %}{{ product.stock }} available{% else %}Out of stock{% endif %}
+                </span>
+            </td></tr>
+            <tr><th>Created</th><td>{{ product.created_at|date:"Y-m-d H:i" }}</td></tr>
+            <tr><th>Updated</th><td>{{ product.updated_at|date:"Y-m-d H:i" }}</td></tr>
+        </table>
+        
+        <div class="mt-3 flex gap-2">
+            {% if user.is_authenticated and product.stock > 0 %}
+                <a href="{% url 'place_order' product.pk %}" class="btn btn-primary">🛒 Buy Now</a>
+            {% elif product.stock <= 0 %}
+                <span class="btn btn-secondary" style="cursor: not-allowed;">Out of Stock</span>
+            {% else %}
+                <a href="{% url 'login' %}?next={% url 'tovar_detail' product.pk %}" class="btn btn-primary">Login to Buy</a>
+            {% endif %}
+            
+            <a href="{% url 'tovar_list' %}" class="btn btn-secondary">Back to List</a>
+            
+            {% if perms.shop.change_tovar or user.is_staff %}
+                <a href="{% url 'tovar_update' product.pk %}" class="btn btn-ghost">Edit</a>
+            {% endif %}
+            {% if perms.shop.delete_tovar or user.is_staff %}
+                <a href="{% url 'tovar_delete' product.pk %}" class="btn btn-ghost text-danger">Delete</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

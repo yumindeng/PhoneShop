@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}Orders - Phone Shop{% endblock %}
+
+{% block content %}
+<div class="flex flex-between items-center mb-3">
+    <h1>{% if can_delete_all %}All Orders{% else %}My Orders{% endif %}</h1>
+    {% if perms.shop.add_zakaz or user.is_staff %}
+        <a href="{% url 'zakaz_create' %}" class="btn btn-primary">+ Create Order</a>
+    {% endif %}
+</div>
+
+{% if orders %}
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Order #</th>
+                    {% if can_delete_all %}<th>Customer</th>{% endif %}
+                    <th>Status</th>
+                    <th>Total</th>
+                    <th>Created</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td><strong>#{{ order.id }}</strong></td>
+                    {% if can_delete_all %}<td>{{ order.customer }}</td>{% endif %}
+                    <td>
+                        <span class="badge badge-{{ order.status }}">{{ order.get_status_display }}</span>
+                    </td>
+                    <td><strong>${{ order.total_amount }}</strong></td>
+                    <td>{{ order.created_at|date:"Y-m-d H:i" }}</td>
+                    <td>
+                        <div class="table-actions">
+                            <a href="{% url 'zakaz_detail' order.pk %}" class="btn btn-ghost btn-sm">View</a>
+                            {% if order.status == 'pending' and not can_delete_all %}
+                                <a href="{% url 'zakaz_cancel' order.pk %}" class="btn btn-ghost btn-sm text-warning">Cancel</a>
+                            {% endif %}
+                            {% if can_delete_all %}
+                                <a href="{% url 'zakaz_update' order.pk %}" class="btn btn-ghost btn-sm">Edit</a>
+                                <a href="{% url 'zakaz_delete' order.pk %}" class="btn btn-ghost btn-sm text-danger">Delete</a>
+                            {% endif %}
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    
+    {% if is_paginated %}
+        <div class="pagination">
+            {% if page_obj.has_previous %}
+                <a href="?page=1">First</a>
+                <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+            {% endif %}
+            <span class="current">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}">Next</a>
+                <a href="?page={{ page_obj.paginator.num_pages }}">Last</a>
+            {% endif %}
+        </div>
+    {% endif %}
+{% else %}
+    <div class="card text-center">
+        <p class="text-muted mb-2">No orders found.</p>
+        <a href="{% url 'tovar_list' %}" class="btn btn-primary">Browse Products</a>
+    </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Customer - Phone Shop{% endblock %}
+
+{% block content %}
+<h1>Delete Customer</h1>
+
+<div class="form-container">
+    <div class="card">
+        <p class="mb-3">Are you sure you want to delete <strong>"{{ object.first_name }} {{ object.last_name }}"</strong>?</p>
+        
+        <table class="detail-table mb-3">
+            <tr><th>Name</th><td>{{ object.first_name }} {{ object.last_name }}</td></tr>
+            <tr><th>Email</th><td>{{ object.email }}</td></tr>
+            <tr><th>Phone</th><td>{{ object.phone }}</td></tr>
+        </table>
+        
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-actions">
+                <button type="submit" class="btn btn-danger">Yes, Delete</button>
+                <a href="{% url 'pokupatel_list' %}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
